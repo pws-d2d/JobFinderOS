@@ -21,7 +21,7 @@ JobFinderOS/
 │   ├── recruiter_playbook.md  ← Operating doctrine: warm-path-first, authenticity, silence norms, funnel math
 │   ├── scheduler.yaml         ← Daily/weekly/watch due times, timezone (installer-generated)
 │   └── ats_boards.example.yaml← Board registry + filters for the deterministic ATS poller
-├── scripts/                   ← launchd scheduler, guards, poller, retention pruner, pointer-note writer
+├── scripts/                   ← scheduler (launchd on macOS, Task Scheduler on Windows), guards, poller, retention pruner, pointer-note writer
 ├── vault/                     ← Obsidian vault (open with Obsidian). PRIVATE by default (gitignored except the skeleton)
 │   ├── Dashboard.md           ← THE daily read: funnel pulse, plays, live threads, aged apps
 │   ├── Strategy.md            ← THE weekly read: positioning, objection log, funnel history, deadline math
@@ -206,7 +206,7 @@ Stages: `🔍 Spotted` → `📝 Applied` → `📞 Screen` → `🧑‍💼 HM 
 
 ## Agent run model — Claude Code (no API keys)
 
-Everything runs through Claude Code with subscription auth. Scheduled automation is **macOS launchd** → `scripts/scheduler_tick.py` → `scripts/JobFinderOS_run_skill.sh` → `claude -p /skill-name` → writes `vault/` on disk. See `vault/Automation/JobFinderOS — Local Runbook.md`.
+Everything runs through Claude Code with subscription auth. Scheduled automation is **macOS launchd or Windows Task Scheduler** → `scripts/scheduler_tick.py` → `scripts/JobFinderOS_run_skill.sh` → `claude -p /skill-name` → writes `vault/` on disk. See `vault/Automation/JobFinderOS — Local Runbook.md`.
 
 **Three agents, one doctrine.** Personas live in `.claude/agents/` as Claude Code project subagents; each file holds the persona, its doctrine, tool access, and model. Skills are thin task prompts that name their agent in the first line:
 
@@ -243,7 +243,7 @@ Everything runs through Claude Code with subscription auth. Scheduled automation
 | `/profile` | Progressive profiling: deepen the wins library and learn the voice over time |
 | `/jobs-cover`, `/jobs-prep`, `/jobs-research`, `/draft-message`, `/mark-profiler`, `/email-watch` | On-demand |
 
-**Scheduled local jobs** (launchd → `scheduler_tick.py`; times and timezone in `config/scheduler.yaml`):
+**Scheduled local jobs** (launchd or Task Scheduler → `scheduler_tick.py`; times and timezone in `config/scheduler.yaml`):
 
 | Job | Trigger | Skill |
 |-----|---------|-------|
